@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Catálogo de Videojuegos</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+<body>
+
+<header>
+    <h1>🎮 Catálogo de Videojuegos</h1>
+
+    <nav>
+        <a href="/">Inicio</a>
+
+        {% if user.is_authenticated %}
+            <a href="#">Crear videojuego</a>
+            <a href="#">Cerrar sesión</a>
+        {% else %}
+            <a href="#">Login</a>
+            <a href="#">Registro</a>
+        {% endif %}
+    </nav>
+</header>
+
+<hr>
+
+<main>
+    {% block contenido %}
+    {% endblock %}
+</main>
+
+</body>
+</html>
