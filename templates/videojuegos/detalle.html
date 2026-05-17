@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+
+<h2>{{ videojuego.titulo }}</h2>
+
+<p>{{ videojuego.descripcion }}</p>
+
+<p>Autor: {{ videojuego.autor }}</p>
+
+<p>Fecha: {{ videojuego.fecha_creacion }}</p>
+
+<a href="{% url 'editar_videojuego' videojuego.pk %}">
+    Editar
+</a>
+
+<a href="{% url 'borrar_videojuego' videojuego.pk %}">
+    Borrar
+</a>
+
+{% endblock %}

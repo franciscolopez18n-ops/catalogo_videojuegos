@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+
+<h2>Eliminar videojuego</h2>
+
+<p>¿Seguro que quieres borrarlo?</p>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    <button type="submit">
+        Confirmar
+    </button>
+
+</form>
+
+{% endblock %}

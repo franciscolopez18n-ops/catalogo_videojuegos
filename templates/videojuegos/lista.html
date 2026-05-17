@@ -1,0 +1,32 @@
+{% extends 'base.html' %} <!-- Usamos base.html como plantilla -->
+
+{% block contenido %} <!-- Aqui es donde se pondra el contenido -->
+
+<h2>Lista de videojuegos</h2>
+
+<a href="{% url 'crear_videojuego' %}">
+    Añadir videojuego
+</a>
+
+<hr>
+<!-- Recorremos los videojuegos -->
+{% for videojuego in videojuegos %}
+
+    <h3>{{ videojuego.titulo }}</h3>
+    <!-- Mostramos solo 20 palabras para no mostrar todo -->
+    <p>{{ videojuego.descripcion|truncatewords:20 }}</p> 
+
+    <!-- Generamos la url -->
+    <a href="{% url 'detalle_videojuego' videojuego.pk %}">
+        Ver detalle
+    </a>
+
+    <hr>
+
+{% empty %}
+
+    <p>No hay videojuegos.</p>
+
+{% endfor %}
+
+{% endblock %}
