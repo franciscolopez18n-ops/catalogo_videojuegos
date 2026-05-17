@@ -12,15 +12,40 @@
     <h1>🎮 Catálogo de Videojuegos</h1>
 
     <nav>
-        <a href="/">Inicio</a>
 
+        <a href="{% url 'inicio' %}">
+            Inicio
+        </a>
+    
         {% if user.is_authenticated %}
-            <a href="#">Crear videojuego</a>
-            <a href="#">Cerrar sesión</a>
+    
+            <a href="{% url 'crear_videojuego' %}">
+                Añadir videojuego
+            </a>
+    
+            <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit">
+                    Cerrar sesión
+                </button>
+            </form>
+    
+            <span>
+                Hola {{ user.username }}
+            </span>
+    
         {% else %}
-            <a href="#">Login</a>
-            <a href="#">Registro</a>
+    
+            <a href="{% url 'login' %}">
+                Login
+            </a>
+    
+            <a href="{% url 'signup' %}">
+                Registro
+            </a>
+    
         {% endif %}
+    
     </nav>
 </header>
 

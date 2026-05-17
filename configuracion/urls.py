@@ -21,4 +21,11 @@ urlpatterns = [
     path('admin/', admin.site.urls),
 
     path('', include('videojuegos.urls')),
+    
+    path('usuarios/', include('usuarios.urls')),
+
+    path(
+        'usuarios/',
+        include('django.contrib.auth.urls')
+    ),
 ]
