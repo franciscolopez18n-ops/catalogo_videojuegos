@@ -8,7 +8,8 @@ from django.views.generic import (
 )
 
 from .models import Videojuego
-
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.contrib import messages
 
 class ListaVideojuegos(ListView):
     model = Videojuego
@@ -21,7 +22,7 @@ class DetalleVideojuego(DetailView):
     template_name = 'videojuegos/detalle.html'
 
 
-class CrearVideojuego(CreateView):
+class CrearVideojuego(LoginRequiredMixin, CreateView):
     model = Videojuego
 
     fields = [
@@ -38,7 +39,7 @@ class CrearVideojuego(CreateView):
         return super().form_valid(form)
 
 
-class EditarVideojuego(UpdateView):
+class EditarVideojuego(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
     model = Videojuego
 
     fields = [
@@ -50,10 +51,32 @@ class EditarVideojuego(UpdateView):
 
     success_url = reverse_lazy('inicio')
 
+    def test_func(self):
+        videojuego = self.get_object()
 
-class BorrarVideojuego(DeleteView):
+        return (
+            self.request.user == videojuego.autor
+            or self.request.user.is_staff
+            or self.request.user.is_superuser
+        )
+
+
+class BorrarVideojuego(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
     model = Videojuego
 
     template_name = 'videojuegos/borrar.html'
 
     success_url = reverse_lazy('inicio')
+    
+    def test_func(self):
+        videojuego = self.get_object()
+
+        if (
+            self.request.user == videojuego.autor
+            or self.request.user.is_staff
+            or self.request.user.is_superuser
+        ):
+            return True
+
+        messages.error(self.request, "No tienes permisos para borrar este videojuego")
+        return False

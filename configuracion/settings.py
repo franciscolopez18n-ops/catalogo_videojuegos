@@ -124,6 +124,8 @@ STATICFILES_DIRS = [
 ]
 
 # Agregamos las redirecciones
+LOGIN_URL = 'login'
+
 LOGIN_REDIRECT_URL = 'inicio'
 
 LOGOUT_REDIRECT_URL = 'inicio'
