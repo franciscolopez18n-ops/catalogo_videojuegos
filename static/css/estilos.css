@@ -75,7 +75,15 @@ nav a:hover {
 .boton-sesion:hover {
     background-color: #a71d2a;
 }
-
+/*----------------------------------------*/
+/* ESTILO DE LA LISTA DE JUEGOS */
+.card {
+    background: white;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
 
 
 

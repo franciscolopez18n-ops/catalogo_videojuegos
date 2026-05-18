@@ -8,20 +8,25 @@
 <!-- Recorremos los videojuegos -->
 {% for videojuego in videojuegos %}
 
-    <h3>{{ videojuego.titulo }}</h3>
-    <!-- Mostramos solo 20 palabras para no mostrar todo -->
-    <p>{{ videojuego.descripcion|truncatewords:20 }}</p> 
+    <div class="card">
 
-    <!-- Generamos la url -->
-    <a href="{% url 'detalle_videojuego' videojuego.pk %}">
-        Ver detalle
-    </a>
+        <h3>{{ videojuego.titulo }}</h3>
+
+        <p>{{ videojuego.descripcion|truncatewords:20 }}</p>
+
+        <p>Autor: {{ videojuego.autor }}</p>
+
+        <a href="{% url 'detalle_videojuego' videojuego.pk %}">
+            Ver más
+        </a>
+
+    </div>
 
     <hr>
 
 {% empty %}
 
-    <p>No hay videojuegos.</p>
+    <p>No hay videojuegos aún.</p>
 
 {% endfor %}
 
