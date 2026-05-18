@@ -71,7 +71,7 @@ class EditarVideojuego(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
         return redirect('inicio')
 
 class BorrarVideojuego(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
-    model = Videojuego
+    model = Videojuego # Trabaja con el modelo Videojuego
 
     template_name = 'videojuegos/borrar.html'
 

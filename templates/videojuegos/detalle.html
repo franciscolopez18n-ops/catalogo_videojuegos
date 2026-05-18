@@ -10,12 +10,15 @@
 
 <p>Fecha: {{ videojuego.fecha_creacion }}</p>
 
-<a href="{% url 'editar_videojuego' videojuego.pk %}">
-    Editar
-</a>
+{% if user.is_authenticated %}
+    <a href="{% url 'editar_videojuego' videojuego.pk %}">
+        Editar
+    </a>
 
-<a href="{% url 'borrar_videojuego' videojuego.pk %}">
-    Borrar
-</a>
+    <a href="{% url 'borrar_videojuego' videojuego.pk %}">
+        Borrar
+    </a>
+{% endif %}
+
 
 {% endblock %}

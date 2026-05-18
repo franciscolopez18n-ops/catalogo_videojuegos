@@ -22,16 +22,16 @@
                 Añadir videojuego
             </a>
     
-            <form action="{% url 'logout' %}" method="post" style="display:inline;">
-                {% csrf_token %}
-                <button type="submit">
-                    Cerrar sesión
-                </button>
-            </form>
-    
             <span>
                 Hola {{ user.username }}
             </span>
+            
+            <form class="cerrar-form" action="{% url 'logout' %}" method="post" style="display:inline;">
+                {% csrf_token %}
+                <button class="boton-sesion" type="submit">
+                    Cerrar sesión
+                </button>
+            </form>
     
         {% else %}
     

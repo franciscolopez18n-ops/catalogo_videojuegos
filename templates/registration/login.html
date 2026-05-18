@@ -2,6 +2,14 @@
 
 {% block contenido %}
 
+{% if form.errors %}
+
+    <p class="mensajes">
+        Usuario o contraseña incorrectos
+    </p>
+
+{% endif %}
+
 <h2>Iniciar sesión</h2>
 
 <form method="post">
