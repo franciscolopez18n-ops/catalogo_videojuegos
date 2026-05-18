@@ -1,4 +1,5 @@
 from django.urls import reverse_lazy
+from django.shortcuts import redirect # Para redirigir en caso de error
 from django.views.generic import (
     ListView,
     DetailView,
@@ -50,6 +51,7 @@ class EditarVideojuego(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
     template_name = 'videojuegos/formulario.html'
 
     success_url = reverse_lazy('inicio')
+    
 
     def test_func(self):
         videojuego = self.get_object()
@@ -60,6 +62,13 @@ class EditarVideojuego(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
             or self.request.user.is_superuser
         )
 
+    def handle_no_permission(self):
+        messages.error(
+            self.request,
+            "No tienes permisos para editar este videojuego"
+        )
+
+        return redirect('inicio')
 
 class BorrarVideojuego(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
     model = Videojuego
@@ -71,12 +80,16 @@ class BorrarVideojuego(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
     def test_func(self):
         videojuego = self.get_object()
 
-        if (
+        return (
             self.request.user == videojuego.autor
             or self.request.user.is_staff
             or self.request.user.is_superuser
-        ):
-            return True
+        )
 
-        messages.error(self.request, "No tienes permisos para borrar este videojuego")
-        return False
+    def handle_no_permission(self):
+        messages.error(
+            self.request,
+            "No tienes permisos para borrar este videojuego"
+        )
+
+        return redirect('inicio')
