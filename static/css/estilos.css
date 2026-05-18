@@ -1,32 +1,65 @@
 body {
-    font-family: Arial;
-    margin: 20px;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f4f4;
 }
 
 header {
-    background: #222;
+    background: #222222;
     color: white;
-    padding: 10px;
+    padding: 15px;
 }
 
-nav a {
-    color: white;
-    margin-right: 10px;
-    text-decoration: none;
+main {
+    padding-left: 20px;
 }
 
+.titulo {
+    margin-top: 0;
+}
+/*----------------------------------------*/
+/* Estilo para el saludo */
+.contenedor{
+    display: flex;
+    align-items: center;
+}
+
+.saludo{
+    margin-left: auto;
+    padding-right: 10px;
+}
+/*----------------------------------------*/
+/* MENSAJES DE ERRORES */
 .mensajes {
     background: #ffdddd;
     border: 1px solid red;
     padding: 10px;
     margin: 10px 0;
 }
+/*----------------------------------------*/
 nav {
     display: flex;
     align-items: center;
+    gap: 15px;
 }
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 5px 10px;
+    background: #333;
+    border-radius: 5px;
+}
+
+nav a:hover {
+    background: #555;
+}
+/*----------------------------------------*/
+/* BOTON PARA CERAR EL FORMULARIO */
 .cerrar-form {
     margin-left: auto;
+    padding-right: 7px;
+    padding-bottom: 10px;
 }
 
 .boton-sesion {
@@ -42,3 +75,7 @@ nav {
 .boton-sesion:hover {
     background-color: #a71d2a;
 }
+
+
+
+
