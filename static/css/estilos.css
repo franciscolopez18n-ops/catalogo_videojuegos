@@ -12,6 +12,7 @@ header {
 
 main {
     padding-left: 20px;
+    padding-right: 20px;
 }
 
 .titulo {
@@ -84,6 +85,20 @@ nav a:hover {
     border-radius: 10px;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
+/*----------------------------------------*/
+/* ESTILO DE LA BARRA DE BUSQUEDA */
+.busqueda{
+    margin-left: auto;
+    padding-right: 10px;
+}
 
+input {
+    padding: 8px;
+    width: 250px;
+}
 
+button {
+    padding: 8px;
+    cursor: pointer;
+}
 

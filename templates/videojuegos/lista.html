@@ -1,10 +1,18 @@
 {% extends 'base.html' %} <!-- Usamos base.html como plantilla -->
 
-{% block contenido %} <!-- Aqui es donde se pondra el contenido -->
+{% block contenido %} 
+<div class="contenedor">
+    <h2>Lista de videojuegos</h2>
+    <!-- Barra de busqueda -->
+    <form class="busqueda" method="get">
+        <input type="text" name="buscar" placeholder="Buscar por titulo...">
+        <button type="submit">Buscar</button>
+    </form>
+</div>
 
-<h2>Lista de videojuegos</h2>
 
 <hr>
+
 <!-- Recorremos los videojuegos -->
 {% for videojuego in videojuegos %}
 

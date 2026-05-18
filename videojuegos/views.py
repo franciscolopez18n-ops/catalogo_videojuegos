@@ -12,10 +12,24 @@ from .models import Videojuego
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.contrib import messages
 
+# Agregamos nuevas funcionalidades de busqueda
 class ListaVideojuegos(ListView):
     model = Videojuego
     template_name = 'videojuegos/lista.html'
     context_object_name = 'videojuegos'
+
+    def get_queryset(self):
+        queryset = Videojuego.objects.all()
+
+        busqueda = self.request.GET.get("buscar")
+
+        if busqueda:
+            queryset = queryset.filter(
+                titulo__icontains=busqueda
+            )
+
+        return queryset
+
 
 
 class DetalleVideojuego(DetailView):
