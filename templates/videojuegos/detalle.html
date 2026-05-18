@@ -1,24 +1,32 @@
 {% extends 'base.html' %}
 
 {% block contenido %}
+<div class="contenedor">
+    <h2>{{ videojuego.titulo }}</h2>
+    {% if user.is_authenticated %}
+    <div class="botones-derecha">
+        <a class="botones-detalles" href="{% url 'editar_videojuego' videojuego.pk %}">
+            Editar
+        </a>
 
-<h2>{{ videojuego.titulo }}</h2>
-
+        <a class="botones-detalles" href="{% url 'borrar_videojuego' videojuego.pk %}">
+            Borrar
+        </a>
+    </div>
+    {% endif %}
+</div>
 <p>{{ videojuego.descripcion }}</p>
 
 <p>Autor: {{ videojuego.autor }}</p>
 
 <p>Fecha: {{ videojuego.fecha_creacion }}</p>
 
-{% if user.is_authenticated %}
-    <a href="{% url 'editar_videojuego' videojuego.pk %}">
-        Editar
-    </a>
-
-    <a href="{% url 'borrar_videojuego' videojuego.pk %}">
-        Borrar
-    </a>
+{% if videojuego.imagen %}
+    <img src="{{ videojuego.imagen.url }}" width="300">
+    <br>
+    <br><br>
 {% endif %}
+
 
 
 {% endblock %}

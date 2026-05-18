@@ -56,6 +56,26 @@ nav a:hover {
     background: #555;
 }
 /*----------------------------------------*/
+/* ESTILO PARA DETALLES */
+.botones-derecha {
+    margin-left: auto;
+
+    display: flex;
+    gap: 10px;
+}
+
+.botones-detalles {
+    background-color: #333;
+    color: white;
+    padding: 8px 12px;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.botones-detalles:hover {
+    background-color: #555;
+}
+/*----------------------------------------*/
 /* BOTON PARA CERAR EL FORMULARIO */
 .cerrar-form {
     margin-left: auto;
@@ -101,4 +121,110 @@ button {
     padding: 8px;
     cursor: pointer;
 }
+/*----------------------------------------*/
+/* ESTILO PARA EDITAR EL VIDEOJUEGO */
+.form-contenedor {
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 25px;
+    background: #f9f9f9;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
 
+.form-contenedor h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.campos-formulario p {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+.campos-formulario input,
+.campos-formulario textarea,
+.campos-formulario select {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    width: 100%;
+}
+
+.boton-guardar {
+    width: 100%;
+    padding: 10px;
+    background-color: #333;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.boton-guardar:hover {
+    background-color: #555;
+}
+
+.imagen-preview {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.imagen-preview img {
+    max-width: 100%;
+    border-radius: 10px;
+}
+
+/*----------------------------------------*/
+/* ESTILO PARA BORRAR EL VIDEOJUEGO */
+.eliminar-contenedor {
+    max-width: 500px;
+    margin: 80px auto;
+    text-align: center;
+}
+
+.titulo-eliminar {
+    margin-bottom: 15px;
+}
+
+.mensaje-eliminar {
+    margin-bottom: 25px;
+    font-size: 18px;
+    color: #444;
+}
+
+.form-eliminar {
+    display: flex;
+    justify-content: center;
+}
+
+.boton-eliminar {
+    background-color: #c0392b;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.boton-eliminar:hover {
+    background-color: #e74c3c;
+}
+.titulo-videojuego {
+    margin-top: 10px;
+    margin-bottom: 15px;
+    color: #222;
+}
+
+.imagen-eliminar {
+    margin-bottom: 20px;
+}
+
+.imagen-eliminar img {
+    width: 250px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}

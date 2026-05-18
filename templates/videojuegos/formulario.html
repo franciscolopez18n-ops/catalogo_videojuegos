@@ -2,21 +2,30 @@
 
 {% block contenido %}
 
-<h2>Formulario</h2>
+<div class="form-contenedor">
 
-<form method="post" enctype="multipart/form-data">
+    <h2>Editar videojuego</h2>
 
-    {% csrf_token %}
+    <form method="post" enctype="multipart/form-data" class="formulario">
 
-    {{ form.as_p }}
+        {% csrf_token %}
 
-    <button type="submit">
-        Guardar
-    </button>
+        <div class="campos-formulario">
+            {{ form.as_p }}
+        </div>
 
-</form>
-{% if videojuego.imagen %}
-    <img src="{{ videojuego.imagen.url }}" width="150">
-{% endif %}
+        <button type="submit" class="boton-guardar">
+            Guardar
+        </button>
+
+    </form>
+
+    {% if videojuego.imagen %}
+    <div class="imagen-preview">
+        <img src="{{ videojuego.imagen.url }}">
+    </div>
+    {% endif %}
+
+</div>
 
 {% endblock %}
