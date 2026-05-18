@@ -17,16 +17,18 @@
 {% for videojuego in videojuegos %}
 
     <div class="card">
-
         <h3>{{ videojuego.titulo }}</h3>
-
         <p>{{ videojuego.descripcion|truncatewords:20 }}</p>
-
         <p>Autor: {{ videojuego.autor }}</p>
-
         <a href="{% url 'detalle_videojuego' videojuego.pk %}">
             Ver más
         </a>
+
+        <br>
+        {% if videojuego.imagen %}
+            <img src="{{ videojuego.imagen.url }}" width="150">
+        {% endif %}
+        
 
     </div>
 

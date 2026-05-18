@@ -42,7 +42,8 @@ class CrearVideojuego(LoginRequiredMixin, CreateView):
 
     fields = [
         'titulo',
-        'descripcion'
+        'descripcion',
+        'imagen' # Añadimos la imagen
     ]
 
     template_name = 'videojuegos/formulario.html'
@@ -59,7 +60,8 @@ class EditarVideojuego(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
 
     fields = [
         'titulo',
-        'descripcion'
+        'descripcion',
+        'imagen' # Añadimos la imagen
     ]
 
     template_name = 'videojuegos/formulario.html'

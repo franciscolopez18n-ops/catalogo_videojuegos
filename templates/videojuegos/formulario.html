@@ -4,7 +4,7 @@
 
 <h2>Formulario</h2>
 
-<form method="post">
+<form method="post" enctype="multipart/form-data">
 
     {% csrf_token %}
 
@@ -15,5 +15,8 @@
     </button>
 
 </form>
+{% if videojuego.imagen %}
+    <img src="{{ videojuego.imagen.url }}" width="150">
+{% endif %}
 
 {% endblock %}

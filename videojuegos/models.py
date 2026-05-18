@@ -14,5 +14,11 @@ class Videojuego(models.Model):
         on_delete=models.CASCADE
     )
 
+    # Añadimos imagenes
+    imagen = models.ImageField(
+                upload_to='videojuegos/', 
+                null=True, blank=True
+            )
+
     def __str__(self):
         return self.titulo
