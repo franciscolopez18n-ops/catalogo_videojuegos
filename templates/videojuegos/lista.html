@@ -1,10 +1,11 @@
 {% extends 'base.html' %} <!-- Usamos base.html como plantilla -->
 
 {% block contenido %} 
+<!-- LA RUTA SIGUE SIENDO "" ES DECIR SE REDIRIGE A 'views.ListaVideojuegos.as_view(),'-->
 <div class="contenedor">
     <h2>Lista de videojuegos</h2>
-    <!-- Barra de busqueda -->
-    <form class="busqueda" method="get">
+    <!-- Barra de busqueda (GET, en la URL) -->
+    <form class="busqueda" method="get"> 
         <input type="text" name="buscar" placeholder="Buscar por titulo...">
         <button type="submit">Buscar</button>
     </form>
@@ -20,6 +21,8 @@
         <h3>{{ videojuego.titulo }}</h3>
         <p>{{ videojuego.descripcion|truncatewords:20 }}</p>
         <p>Autor: {{ videojuego.autor }}</p>
+        
+        
         <a href="{% url 'detalle_videojuego' videojuego.pk %}">
             Ver más
         </a>
@@ -28,15 +31,21 @@
         {% if videojuego.imagen %}
             <img src="{{ videojuego.imagen.url }}" width="150">
         {% endif %}
-        
+        <p>Fecha de creacion: {{ videojuego.fecha_creacion }}</p>
 
     </div>
 
     <hr>
 
 {% empty %}
+    <!-- Si existen videojuegos PERO NO EXISTEN CON ESE NOMBRE, indica que no ha encontrado-->
+    {% if request.GET.buscar %}
+        <p>Videojuego no encontrado en el catalogo.</p>
 
-    <p>No hay videojuegos aún.</p>
+    <!-- Si directamente no existen videojuegos entonces dice que no hay -->
+    {% else %}
+        <p>No hay videojuegos aún en el catalogo.</p>
+    {% endif %}
 
 {% endfor %}
 

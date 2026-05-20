@@ -19,11 +19,12 @@
         </button>
 
     </form>
-
+    
+    <!-- Si la imagen existe la muestra -->
     {% if videojuego.imagen %}
-    <div class="imagen-preview">
-        <img src="{{ videojuego.imagen.url }}">
-    </div>
+        <div class="imagen-preview">
+            <img src="{{ videojuego.imagen.url }}">
+        </div>
     {% endif %}
 
 </div>

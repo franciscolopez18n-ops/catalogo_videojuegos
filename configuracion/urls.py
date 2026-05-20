@@ -14,6 +14,7 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+# ESTO ES LO PRIMERO QUE Django mira
 from django.contrib import admin
 from django.urls import path, include
 
@@ -22,18 +23,20 @@ from django.conf import settings
 from django.conf.urls.static import static
 
 urlpatterns = [
+    # Panel de admin para poder entrar a "http://127.0.0.1:8000/admin"
     path('admin/', admin.site.urls),
 
+    # La raíz (/) se envía a la app videojuegos
     path('', include('videojuegos.urls')),
     
+    # App de usuarios (registro, perfil, etc.)
     path('usuarios/', include('usuarios.urls')),
 
-    path(
-        'accounts/',
-        include('django.contrib.auth.urls')
-    ),
+    # Sistema de autenticación de Django (LOGIN, LOGOUT, etc.)
+    path('cuenta/', include('django.contrib.auth.urls')),
 ]
 
+# Permite archivos multimedia en modo DEBUG (imagenes, etc.)
 if settings.DEBUG:
     urlpatterns += static(
                         settings.MEDIA_URL, 

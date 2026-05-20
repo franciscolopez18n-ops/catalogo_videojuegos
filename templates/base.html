@@ -9,7 +9,7 @@
 <body>
 
 <header>
-    
+    <!-- Si esta logueado entonces saluda al usuario -->
     <div class="contenedor">
         {% if user.is_authenticated %}
             <span class="saludo">
@@ -17,14 +17,17 @@
             </span>
         {% endif %}
     </div>
-    <h1 class="titulo">🎮 Catálogo de Videojuegos</h1>
+
+    <!-- Nota: pusimos un emoji ya que es mas facil de controlar que una imagen -->
+    <h1 class="titulo">🎮 Catálogo de Videojuegos</h1> 
     <nav>
         <a href="{% url 'inicio' %}">
             Inicio
         </a>
 
+        <!-- Si el usuario ya esta logueado mostramos las opciones de añadir y cerrar sesion -->
         {% if user.is_authenticated %}
-    
+
             <a href="{% url 'crear_videojuego' %}">
                 Añadir Videojuego
             </a>
@@ -35,13 +38,14 @@
                     Cerrar sesión
                 </button>
             </form>
-    
+
+        <!-- Si no esta logueado muestra las opciones de loguearse -->
         {% else %}
-    
+            <!-- Redirige a la URL con el name=login -->
             <a href="{% url 'login' %}">
                 Login
             </a>
-    
+            
             <a href="{% url 'signup' %}">
                 Registro
             </a>

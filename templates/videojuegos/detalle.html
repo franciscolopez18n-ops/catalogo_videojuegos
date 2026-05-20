@@ -3,16 +3,17 @@
 {% block contenido %}
 <div class="contenedor">
     <h2>{{ videojuego.titulo }}</h2>
+    <!-- Comprueba que el usuario esta autenticado -->
     {% if user.is_authenticated %}
-    <div class="botones-derecha">
-        <a class="botones-detalles" href="{% url 'editar_videojuego' videojuego.pk %}">
-            Editar
-        </a>
+        <div class="botones-derecha">
+            <a class="botones-detalles" href="{% url 'editar_videojuego' videojuego.pk %}">
+                Editar
+            </a>
 
-        <a class="botones-detalles" href="{% url 'borrar_videojuego' videojuego.pk %}">
-            Borrar
-        </a>
-    </div>
+            <a class="botones-detalles" href="{% url 'borrar_videojuego' videojuego.pk %}">
+                Borrar
+            </a>
+        </div>
     {% endif %}
 </div>
 <p>{{ videojuego.descripcion }}</p>
